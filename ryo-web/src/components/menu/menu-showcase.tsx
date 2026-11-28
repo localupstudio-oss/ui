@@ -30,7 +30,15 @@ export function MenuShowcase() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Image src={current.image} alt={current.alt} fill priority quality={90} sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            {current.video ? (
+              // video di copertina: parte da solo, senza audio, in loop; la foto fa da attesa finché si carica
+              <video key={current.video} poster={current.image} autoPlay muted loop playsInline preload="auto" aria-label={current.alt} className="absolute inset-0 size-full object-cover">
+                <source src={current.video.replace(/\.mp4$/, ".webm")} type="video/webm" />
+                <source src={current.video} type="video/mp4" />
+              </video>
+            ) : (
+              <Image src={current.image} alt={current.alt} fill priority quality={90} sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            )}
           </motion.div>
         </AnimatePresence>
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/50 to-transparent lg:hidden" />

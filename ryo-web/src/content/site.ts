@@ -59,12 +59,13 @@ export const site = {
 
 /**
  * I menu in PDF, aperti dalla schermata /menu (e dal menu a tendina). `href` assente = in arrivo.
- * `image` è la copertina che compare a fianco quando il cliente passa sul nome.
+ * `image` è la copertina che compare a fianco quando il cliente passa sul nome; `video`, se c'è, la sostituisce
+ * (in loop, senza audio) e `image` resta come fotogramma di attesa.
  * ✎ copertine provvisorie per Combo e Dessert; le altre sono definitive.
  */
-export const menus: { label: string; sub: string; href?: string; image: string; alt: string }[] = [
+export const menus: { label: string; sub: string; href?: string; image: string; video?: string; alt: string }[] = [
   { label: "À la carte", sub: "Tapas, platos, ensaladas, primi, carnes e sides", href: "/menu/ryo-menu-alacarte.pdf", image: "/images/menu/alacarte.jpg", alt: "Si versa il vino bianco su una tavola di tacos, tapas e calamari" },
-  { label: "Churrasco", sub: "Degustazione alla brace · 38 €", href: "/menu/ryo-menu-churrasco.pdf", image: "/images/menu/churrasco-picanha.jpg", alt: "Tagli di carne alla brace serviti in tavola con sale grosso" },
+  { label: "Churrasco", sub: "Degustazione alla brace · 38 €", href: "/menu/ryo-menu-churrasco.pdf", image: "/video/menu/churrasco.jpg", video: "/video/menu/churrasco.mp4", alt: "Dall'alto, la tavola si riempie: tapas, carni alla brace e contorni del churrasco" },
   { label: "Combo", sub: "In arrivo", image: "/images/home/cibo-bowl-tapas.jpg", alt: "Bowl, riso e tapas da condividere" },
   { label: "Dessert", sub: "Tiramiryo, Bananito, babbà e il dolce della settimana", href: "/menu/ryo-menu-dessert.pdf", image: "/images/menu/dessert-bananito.jpg", alt: "Il Bananito nella ciotola di cocco, con gelato e cocco grattugiato, al sole tra le palme" },
   { label: "Cocktail", sub: "Cocktails d'autore e analcolici", href: "/menu/ryo-drink-list.pdf", image: "/images/menu/cocktail-highball.jpg", alt: "Un highball rosa con scorza d'arancia tra foglie di felce" },
